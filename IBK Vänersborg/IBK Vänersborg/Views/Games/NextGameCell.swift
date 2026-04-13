@@ -176,6 +176,16 @@ class NextGameCell: UICollectionViewCell, MatchesVCDeleget {
         ])
     }
     
+    func configure(with game: Game) {
+        teamName.text = game.homeTeam
+        awayTeamName.text = game.awayTeam
+
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "sv_SE")
+        formatter.dateFormat = "HH:mm"
+        kickOfLabelTime.text = formatter.string(from: game.date)
+    }
+
     func updateTimeToEvent(timeString: String) {
         countDownLabel.text = timeString
     }
