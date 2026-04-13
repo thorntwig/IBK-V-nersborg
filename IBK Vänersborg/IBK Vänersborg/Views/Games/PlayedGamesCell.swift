@@ -83,6 +83,16 @@ class PlayedGamesCell: UICollectionViewCell {
         return dateLabel
     }()
     
+    func configure(with game: Game) {
+        homeResultLabel.text = "\(game.score.homeGoals)"
+        awayResultLabel.text = "\(game.score.awayGoals)"
+
+        let dateFormatter = DateFormatter()
+        dateFormatter.locale = Locale(identifier: "sv_SE")
+        dateFormatter.dateFormat = "d MMM"
+        dateLabel.text = dateFormatter.string(from: game.date).capitalizingFirstLetter()
+    }
+
     func setupCell() {
         contentView.addSubview(homeTeamImage)
         contentView.addSubview(awayTeamImage)

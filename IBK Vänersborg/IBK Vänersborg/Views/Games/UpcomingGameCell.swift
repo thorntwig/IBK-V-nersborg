@@ -58,6 +58,18 @@ class UpcomingGameCell: UICollectionViewCell {
         return timeLabel
     }()
     
+    func configure(with game: Game) {
+        let dateFormatter = DateFormatter()
+        dateFormatter.locale = Locale(identifier: "sv_SE")
+        dateFormatter.dateFormat = "EEE, d MMM"
+        dateLabel.text = dateFormatter.string(from: game.date).capitalizingFirstLetter()
+
+        let timeFormatter = DateFormatter()
+        timeFormatter.locale = Locale(identifier: "sv_SE")
+        timeFormatter.dateFormat = "HH:mm"
+        timeLabel.text = timeFormatter.string(from: game.date)
+    }
+
     func setupView() {
         contentView.addSubview(homeTeamImage)
         contentView.addSubview(awayTeamImage)

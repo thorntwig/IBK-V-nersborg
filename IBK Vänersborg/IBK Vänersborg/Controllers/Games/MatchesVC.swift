@@ -13,45 +13,48 @@ protocol MatchesVCDeleget: class {
 }
 
 class MatchesVC: UIViewController {
-    
+
     weak var timerDeleget: MatchesVCDeleget?
-    
+
     var timer = Timer()
-    var games: [Game]?
     var eventDate: Date?
-    
+
+    var allGames: [Game] = []
+    var nextGame: Game?
+    var upcomingGames: [Game] = []
+    var playedGames: [Game] = []
+
+    func loadGames() {
+        let games = Bundle.main.decode([Game].self, from: "matches.json", dateDecodingStrategy: .iso8601)
+        let now = Date()
+
+        let upcoming = games.filter { $0.date > now }.sorted { $0.date < $1.date }
+        let played = games.filter { $0.date <= now }.sorted { $0.date > $1.date }
+
+        nextGame = upcoming.first
+        upcomingGames = Array(upcoming.dropFirst())
+        playedGames = played
+    }
+
     override func viewWillAppear(_ animated: Bool) {
-//        if let upCommingDate = games?[0].date {
-//            eventDate = upCommingDate
-//        }
+        super.viewWillAppear(animated)
+
+        guard let nextDate = nextGame?.date else { return }
+        eventDate = nextDate
+
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true, block: { _ in
-            let userCalander = Calendar.current
-            let jDate = Date()
-            let components = userCalander.dateComponents([.hour, .minute, .year, .day, .second], from: jDate)
-            let currentDate = userCalander.date(from: components)!
-            
-            //guard let eventDate = self.eventDate else { return }
-            let isoDate = "2020-03-26T19:00:00Z"
-            let dateFormatter = ISO8601DateFormatter()
-            self.eventDate = dateFormatter.date(from: isoDate)
-            let eventDateComponents = userCalander.dateComponents([.hour, .minute, .year, .day, .second], from: self.eventDate!)
-            let eventdate = userCalander.date(from: eventDateComponents)!
-            
-            let timeLeft = userCalander.dateComponents([.day, .hour, .minute, .second], from: currentDate, to: eventdate)
-            
-            self.timerDeleget?.updateTimeToEvent(timeString: "\(timeLeft.day ?? 00)d \(timeLeft.hour ?? 00)h \(timeLeft.minute ?? 00)m \(timeLeft.second ?? 00)s")
-            
+            let calendar = Calendar.current
+            let now = Date()
+            let timeLeft = calendar.dateComponents([.day, .hour, .minute, .second], from: now, to: nextDate)
+
+            self.timerDeleget?.updateTimeToEvent(timeString: "\(timeLeft.day ?? 0)d \(timeLeft.hour ?? 0)h \(timeLeft.minute ?? 0)m \(timeLeft.second ?? 0)s")
         })
     }
-    
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        
-    }
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        self.title = "Matcher" 
+        self.title = "Matcher"
+        loadGames()
         collectionView.delegate = self
         collectionView.dataSource = self
         setupCV()
@@ -120,32 +123,37 @@ extension MatchesVC: UICollectionViewDelegateFlowLayout, UICollectionViewDataSou
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         switch section {
         case 0:
-            return 1
+            return nextGame != nil ? 1 : 0
         case 1:
-            return 2
+            return upcomingGames.count
         case 2:
-            return 2
+            return playedGames.count
         default:
-            return 1
+            return 0
         }
     }
-    
+
     func numberOfSections(in collectionView: UICollectionView) -> Int {
         return 3
     }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        
+
         switch indexPath.section {
         case 0:
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "nextCell", for: indexPath) as! NextGameCell
+            if let game = nextGame {
+                cell.configure(with: game)
+            }
             self.timerDeleget = cell
             return cell
         case 1:
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "upcommingCell", for: indexPath) as! UpcomingGameCell
+            cell.configure(with: upcomingGames[indexPath.item])
             return cell
         case 2:
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "playedGamesCell", for: indexPath) as! PlayedGamesCell
+            cell.configure(with: playedGames[indexPath.item])
             return cell
         default:
             return UICollectionViewCell()

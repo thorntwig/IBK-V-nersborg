@@ -1,0 +1,102 @@
+[
+    {
+        "homeTeam": "IBK Vänersborg",
+        "awayTeam": "Wårgårda IBK",
+        "location": "Arena Vänersborg",
+        "date": "2026-04-25T19:00:00Z",
+        "score": {
+            "homeGoals": 0,
+            "awayGoals": 0
+        }
+    },
+    {
+        "homeTeam": "Sandared IBK",
+        "awayTeam": "IBK Vänersborg",
+        "location": "Sandareds Sporthall",
+        "date": "2026-05-02T15:00:00Z",
+        "score": {
+            "homeGoals": 0,
+            "awayGoals": 0
+        }
+    },
+    {
+        "homeTeam": "IBK Vänersborg",
+        "awayTeam": "Borås IBK",
+        "location": "Arena Vänersborg",
+        "date": "2026-05-09T17:00:00Z",
+        "score": {
+            "homeGoals": 0,
+            "awayGoals": 0
+        }
+    },
+    {
+        "homeTeam": "Stöpen IBK",
+        "awayTeam": "IBK Vänersborg",
+        "location": "Stöpens Sporthall",
+        "date": "2026-05-16T14:00:00Z",
+        "score": {
+            "homeGoals": 0,
+            "awayGoals": 0
+        }
+    },
+    {
+        "homeTeam": "IBK Vänersborg",
+        "awayTeam": "Tranemo IBK",
+        "location": "Arena Vänersborg",
+        "date": "2026-03-28T19:00:00Z",
+        "score": {
+            "homeGoals": 5,
+            "awayGoals": 3
+        }
+    },
+    {
+        "homeTeam": "Vara IBK",
+        "awayTeam": "IBK Vänersborg",
+        "location": "Vara Sporthall",
+        "date": "2026-03-21T15:00:00Z",
+        "score": {
+            "homeGoals": 4,
+            "awayGoals": 6
+        }
+    },
+    {
+        "homeTeam": "IBK Vänersborg",
+        "awayTeam": "Skara IBK",
+        "location": "Arena Vänersborg",
+        "date": "2026-03-14T17:00:00Z",
+        "score": {
+            "homeGoals": 7,
+            "awayGoals": 4
+        }
+    },
+    {
+        "homeTeam": "Falköping IBK",
+        "awayTeam": "IBK Vänersborg",
+        "location": "Odenhallen",
+        "date": "2026-03-07T14:00:00Z",
+        "score": {
+            "homeGoals": 2,
+            "awayGoals": 4
+        }
+    },
+    {
+        "homeTeam": "IBK Vänersborg",
+        "awayTeam": "Halna IBK",
+        "location": "Arena Vänersborg",
+        "date": "2026-02-28T17:00:00Z",
+        "score": {
+            "homeGoals": 8,
+            "awayGoals": 2
+        }
+    },
+    {
+        "homeTeam": "Wårgårda IBK",
+        "awayTeam": "IBK Vänersborg",
+        "location": "Wårgårda Sporthall",
+        "date": "2026-02-21T15:00:00Z",
+        "score": {
+            "homeGoals": 3,
+            "awayGoals": 5
+        }
+    }
+]
